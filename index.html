@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAISON ÉLÉGANCE — Curated Fashion</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Montserrat:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Custom Cursor -->
+    <div class="cursor" id="cursor"></div>
+    <div class="cursor-follower" id="cursorFollower"></div>
+
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-content">
+            <div class="loading-text">
+                <span>M</span><span>A</span><span>I</span><span>S</span><span>O</span><span>N</span>
+                <span class="loading-space"></span>
+                <span>É</span><span>L</span><span>É</span><span>G</span><span>A</span><span>N</span><span>C</span><span>E</span>
+            </div>
+            <div class="loading-line">
+                <div class="loading-progress" id="loadingProgress"></div>
+            </div>
+            <div class="loading-percent" id="loadingPercent">0%</div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <header class="site-header" id="siteHeader">
+        <div class="header-inner">
+            <div class="header-left">
+                <button class="menu-trigger" id="menuTrigger" aria-label="Menu">
+                    <span class="menu-line"></span>
+                    <span class="menu-line"></span>
+                </button>
+                <nav class="header-nav">
+                    <a href="#collections" class="nav-item" data-cursor="hover">Collections</a>
+                    <a href="#new" class="nav-item" data-cursor="hover">New Arrivals</a>
+                    <a href="#atelier" class="nav-item" data-cursor="hover">Atelier</a>
+                </nav>
+            </div>
+            
+            <a href="#" class="brand-mark" data-cursor="hover">
+                <span class="brand-serif">Maison</span>
+                <span class="brand-sans">ÉLÉGANCE</span>
+            </a>
+            
+            <div class="header-right">
+                <button class="header-action" data-cursor="hover" id="searchTrigger">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <circle cx="11" cy="11" r="8"/>
+                        <path d="M21 21l-4.35-4.35"/>
+                    </svg>
+                </button>
+                <button class="header-action" data-cursor="hover" id="wishlistTrigger">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/>
+                    </svg>
+                    <span class="action-badge" id="wishlistCount">0</span>
+                </button>
+                <button class="header-action" data-cursor="hover" id="bagTrigger">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
+                        <line x1="3" y1="6" x2="21" y2="6"/>
+                        <path d="M16 10a4 4 0 01-8 0"/>
+                    </svg>
+                    <span class="action-badge" id="bagCount">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Full Screen Menu -->
+    <div class="fullscreen-menu" id="fullscreenMenu">
+        <div class="menu-bg"></div>
+        <div class="menu-content">
+            <div class="menu-links">
+                <a href="#collections" class="menu-link" data-cursor="hover">
+                    <span class="menu-link-num">01</span>
+                    <span class="menu-link-text">Collections</span>
+                </a>
+                <a href="#new" class="menu-link" data-cursor="hover">
+                    <span class="menu-link-num">02</span>
+                    <span class="menu-link-text">New Arrivals</span>
+                </a>
+                <a href="#atelier" class="menu-link" data-cursor="hover">
+                    <span class="menu-link-num">03</span>
+                    <span class="menu-link-text">The Atelier</span>
+                </a>
+                <a href="#journal" class="menu-link" data-cursor="hover">
+                    <span class="menu-link-num">04</span>
+                    <span class="menu-link-text">Journal</span>
+                </a>
+                <a href="#boutique" class="menu-link" data-cursor="hover">
+                    <span class="menu-link-num">05</span>
+                    <span class="menu-link-text">Visit Boutique</span>
+                </a>
+            </div>
+            <div class="menu-footer">
+                <div class="menu-contact">
+                    <span>+1 (212) 555-0147</span>
+                    <span>concierge@maisonelegance.com</span>
+                </div>
+                <div class="menu-social">
+                    <a href="#" data-cursor="hover">Instagram</a>
+                    <a href="#" data-cursor="hover">Pinterest</a>
+                    <a href="#" data-cursor="hover">TikTok</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Search Overlay -->
+    <div class="search-overlay" id="searchOverlay">
+        <div class="search-container">
+            <input type="text" class="search-input" placeholder="Search collections, pieces, styles..." id="searchInput">
+            <div class="search-suggestions">
+                <span class="suggestion-label">Trending</span>
+                <div class="suggestion-tags">
+                    <button class="suggestion-tag" data-cursor="hover">Silk Blouses</button>
+                    <button class="suggestion-tag" data-cursor="hover">Tailored Trousers</button>
+                    <button class="suggestion-tag" data-cursor="hover">Evening Wear</button>
+                    <button class="suggestion-tag" data-cursor="hover">Cashmere</button>
+                </div>
+            </div>
+        </div>
+        <button class="search-close" id="searchClose" data-cursor="hover">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <line x1="18" y1="6" x2="6" y2="18"/>
+                <line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+        </button>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero-section" id="hero">
+        <div class="hero-visual">
+            <div class="hero-image-container">
+                <img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?w=1200&h=1600&fit=crop" alt="Hero Fashion" class="hero-image" id="heroImage">
+                <div class="hero-image-overlay"></div>
+            </div>
+            <div class="hero-marquee">
+                <div class="marquee-track" id="marqueeTrack">
+                    <span>Spring Summer 2026</span>
+                    <span class="marquee-dot">•</span>
+                    <span>Spring Summer 2026</span>
+                    <span class="marquee-dot">•</span>
+                    <span>Spring Summer 2026</span>
+                    <span class="marquee-dot">•</span>
+                    <span>Spring Summer 2026</span>
+                    <span class="marquee-dot">•</span>
+                    <span>Spring Summer 2026</span>
+                    <span class="marquee-dot">•</span>
+                    <span>Spring Summer 2026</span>
+                    <span class="marquee-dot">•</span>
+                </div>
+            </div>
+        </div>
+        <div class="hero-content">
+            <div class="hero-eyebrow">
+                <span class="eyebrow-line"></span>
+                <span class="eyebrow-text">Spring Summer 2026</span>
+            </div>
+            <h1 class="hero-title">
+                <span class="title-line" data-parallax="0.3">Where</span>
+                <span class="title-line italic" data-parallax="0.5">Silk</span>
+                <span class="title-line" data-parallax="0.2">Meets</span>
+                <span class="title-line italic" data-parallax="0.4">Soul</span>
+            </h1>
+            <p class="hero-subtitle">An intimate collection of handcrafted pieces, designed for the woman who moves through the world with quiet confidence.</p>
+            <div class="hero-actions">
+                <a href="#collections" class="hero-cta" data-cursor="hover">
+                    <span>Explore Collection</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M7 17L17 7M17 7H7M17 7V17"/>
+                    </svg>
+                </a>
+                <a href="#lookbook" class="hero-cta secondary" data-cursor="hover">
+                    <span>View Lookbook</span>
+                </a>
+            </div>
+        </div>
+        <div class="hero-scroll" id="heroScroll">
+            <span>Scroll</span>
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- Philosophy Strip -->
+    <section class="philosophy-strip" id="philosophy">
+        <div class="strip-content">
+            <div class="strip-item">
+                <span class="strip-num">01</span>
+                <h3>Sustainable Luxury</h3>
+                <p>Every piece is crafted from ethically sourced materials, ensuring beauty that honors the earth.</p>
+            </div>
+            <div class="strip-divider"></div>
+            <div class="strip-item">
+                <span class="strip-num">02</span>
+                <h3>Artisan Crafted</h3>
+                <p>Our atelier in Paris employs master artisans with decades of experience in haute couture.</p>
+            </div>
+            <div class="strip-divider"></div>
+            <div class="strip-item">
+                <span class="strip-num">03</span>
+                <h3>Made to Last</h3>
+                <p>Timeless designs that transcend seasons, created to be cherished for generations.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Collections -->
+    <section class="collections" id="collections">
+        <div class="section-header">
+            <span class="section-eyebrow">The Collections</span>
+            <h2 class="section-title">Curated for You</h2>
+        </div>
+        
+        <div class="collections-showcase">
+            <div class="collection-featured" id="collectionFeatured">
+                <div class="collection-image-wrap">
+                    <img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=800&h=1000&fit=crop" alt="Evening Collection" class="collection-hero-img">
+                    <div class="collection-image-reveal"></div>
+                </div>
+                <div class="collection-info">
+                    <span class="collection-season">Spring Summer 2026</span>
+                    <h3 class="collection-name">The Evening Edit</h3>
+                    <p class="collection-desc">Silk gowns, structured satins, and delicate lace for moments that matter. Designed to catch candlelight and turn heads.</p>
+                    <a href="#" class="collection-link" data-cursor="hover">
+                        <span>Discover 24 Pieces</span>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M7 17L17 7M17 7H7M17 7V17"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="collection-grid">
+                <div class="collection-card" data-cursor="hover">
+                    <div class="collection-card-image">
+                        <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=600&h=800&fit=crop" alt="Daywear">
+                        <div class="collection-card-overlay">
+                            <button class="quick-view" data-cursor="hover">Quick View</button>
+                        </div>
+                    </div>
+                    <div class="collection-card-info">
+                        <span class="card-category">Daywear</span>
+                        <h4>The Silk Road</h4>
+                        <span class="card-count">18 Pieces</span>
+                    </div>
+                </div>
+                <div class="collection-card" data-cursor="hover">
+                    <div class="collection-card-image">
+                        <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=600&h=800&fit=crop" alt="Accessories">
+                        <div class="collection-card-overlay">
+                            <button class="quick-view" data-cursor="hover">Quick View</button>
+                        </div>
+                    </div>
+                    <div class="collection-card-info">
+                        <span class="card-category">Accessories</span>
+                        <h4>Leather & Gold</h4>
+                        <span class="card-count">32 Pieces</span>
+                    </div>
+                </div>
+                <div class="collection-card" data-cursor="hover">
+                    <div class="collection-card-image">
+                        <img src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=600&h=800&fit=crop" alt="Resort">
+                        <div class="collection-card-overlay">
+                            <button class="quick-view" data-cursor="hover">Quick View</button>
+                        </div>
+                    </div>
+                    <div class="collection-card-info">
+                        <span class="card-category">Resort</span>
+                        <h4>Coastal Dreams</h4>
+                        <span class="card-count">15 Pieces</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- New Arrivals Horizontal Scroll -->
+    <section class="new-arrivals" id="new">
+        <div class="arrivals-header">
+            <div class="arrivals-title">
+                <span class="section-eyebrow">Just In</span>
+                <h2 class="section-title">New Arrivals</h2>
+            </div>
+            <div class="arrivals-nav">
+                <button class="arrivals-btn" id="arrivalsPrev" data-cursor="hover">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M19 12H5M12 19l-7-7 7-7"/>
+                    </svg>
+                </button>
+                <button class="arrivals-btn" id="arrivalsNext" data-cursor="hover">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        
+        <div class="arrivals-track" id="arrivalsTrack">
+            <div class="arrival-item" data-cursor="hover">
+                <div class="arrival-image">
+                    <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=500&h=700&fit=crop" alt="Piece 1">
+                    <div class="arrival-actions">
+                        <button class="arrival-wishlist" onclick="toggleWishlist(this)" data-cursor="hover">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/>
+                            </svg>
+                        </button>
+                        <button class="arrival-add" onclick="addToBag(this)" data-cursor="hover">Add to Bag</button>
+                    </div>
+                    <span class="arrival-badge">New</span>
+                </div>
+                <div class="arrival-info">
+                    <h4>The Aurelia Blouse</h4>
+                    <p class="arrival-meta">Silk • Ivory</p>
+                    <span class="arrival-price">$485</span>
+                </div>
+            </div>
+            
+            <div class="arrival-item" data-cursor="hover">
+                <div class="arrival-image">
+                    <img src="https://images.unsplash.com/photo-1551163943-3f6a29e39426?w=500&h=700&fit=crop" alt="Piece 2">
+                    <div class="arrival-actions">
+                        <button class="arrival-wishlist" onclick="toggleWishlist(this)" data-cursor="hover">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/>
+                            </svg>
+                        </button>
+                        <button class="arrival-add" onclick="addToBag(this)" data-cursor="hover">Add to Bag</button>
+                    </div>
+                </div>
+                <div class="arrival-info">
+                    <h4>The Margaux Trench</h4>
+                    <p class="arrival-meta">Cotton Gabardine • Camel</p>
+                    <span class="arrival-price">$1,250</span>
+                </div>
+            </div>
+            
+            <div class="arrival-item" data-cursor="hover">
+                <div class="arrival-image">
+                    <img src="https://images.unsplash.com/photo-1583496661160-fb2056a5c5b2?w=500&h=700&fit=crop" alt="Piece 3">
+                    <div class="arrival-actions">
+                        <button class="arrival-wishlist" onclick="toggleWishlist(this)" data-cursor="hover">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/>
+                            </svg>
+                        </button>
+                        <button class="arrival-add" onclick="addToBag(this)" data-cursor="hover">Add to Bag</button>
+                    </div>
+                    <span class="arrival-badge">Limited</span>
+                </div>
+                <div class="arrival-info">
+                    <h4>The Céline Skirt</h4>
+                    <p class="arrival-meta">Pleated Silk • Noir</p>
+                    <span class="arrival-price">$620</span>
+                </div>
+            </div>
+            
+            <div class="arrival-item" data-cursor="hover">
+                <div class="arrival-image">
+                    <img src="https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=500&h=700&fit=crop" alt="Piece 4">
+                    <div class="arrival-actions">
+                        <button class="arrival-wishlist" onclick="toggleWishlist(this)" data-cursor="hover">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/>
+                            </svg>
+                        </button>
+                        <button class="arrival-add" onclick="addToBag(this)" data-cursor="hover">Add to Bag</button>
+                    </div>
+                </div>
+                <div class="arrival-info">
+                    <h4>The Isabelle Dress</h4>
+                    <p class="arrival-meta">Crêpe de Chine • Sage</p>
+                    <span class="arrival-price">$890</span>
+                </div>
+            </div>
+            
+            <div class="arrival-item" data-cursor="hover">
+                <div class="arrival-image">
+                    <img src="https://images.unsplash.com/photo-1550614000-4b9519e02a48?w=500&h=700&fit=crop" alt="Piece 5">
+                    <div class="arrival-actions">
+                        <button class="arrival-wishlist" onclick="toggleWishlist(this)" data-cursor="hover">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/>
+                            </svg>
+                        </button>
+                        <button class="arrival-add" onclick="addToBag(this)" data-cursor="hover">Add to Bag</button>
+                    </div>
+                    <span class="arrival-badge">Bestseller</span>
+                </div>
+                <div class="arrival-info">
+                    <h4>The Camille Blazer</h4>
+                    <p class="arrival-meta">Italian Wool • Charcoal</p>
+                    <span class="arrival-price">$1,100</span>
+                </div>
+            </div>
+            
+            <div class="arrival-item" data-cursor="hover">
+                <div class="arrival-image">
+                    <img src="https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?w=500&h=700&fit=crop" alt="Piece 6">
+                    <div class="arrival-actions">
+                        <button class="arrival-wishlist" onclick="toggleWishlist(this)" data-cursor="hover">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/>
+                            </svg>
+                        </button>
+                        <button class="arrival-add" onclick="addToBag(this)" data-cursor="hover">Add to Bag</button>
+                    </div>
+                </div>
+                <div class="arrival-info">
+                    <h4>The Vivienne Trousers</h4>
+                    <p class="arrival-meta">Wide Leg • Cream</p>
+                    <span class="arrival-price">$540</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- The Atelier -->
+    <section class="atelier" id="atelier">
+        <div class="atelier-visual">
+            <div class="atelier-image-wrap">
+                <img src="https://images.unsplash.com/photo-1558171813-4c088753af8f?w=1000&h=1200&fit=crop" alt="Atelier" class="atelier-image">
+                <div class="atelier-image-mask"></div>
+            </div>
+            <div class="atelier-quote">
+                <span class="quote-mark">"</span>
+                <p>Fashion is not something that exists in dresses only. Fashion is in the sky, in the street, fashion has to do with ideas, the way we live, what is happening.</p>
+                <span class="quote-author">— Coco Chanel</span>
+            </div>
+        </div>
+        <div class="atelier-content">
+            <span class="section-eyebrow">The Atelier</span>
+            <h2 class="section-title">Where Magic Happens</h2>
+            <p class="atelier-text">In our Paris atelier, each garment is born from a single sketch and brought to life through hundreds of hours of meticulous handwork. Our master artisans — many third-generation couturiers — employ techniques passed down through decades.</p>
+            <p class="atelier-text">From the initial draping on our house model to the final hand-stitched hem, every piece carries the soul of its maker. We produce no more than 50 pieces of each design, ensuring exclusivity and uncompromising quality.</p>
+            <div class="atelier-stats">
+                <div class="atelier-stat">
+                    <span class="stat-value">50</span>
+                    <span class="stat-label">Pieces per design</span>
+                </div>
+                <div class="atelier-stat">
+                    <span class="stat-value">120</span>
+                    <span class="stat-label">Hours of handwork</span>
+                </div>
+                <div class="atelier-stat">
+                    <span class="stat-value">3</span>
+                    <span class="stat-label">Generations of craft</span>
+                </div>
+            </div>
+            <a href="#" class="atelier-link" data-cursor="hover">
+                <span>Explore Our Process</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M7 17L17 7M17 7H7M17 7V17"/>
+                </svg>
+            </a>
+        </div>
+    </section>
+
+    <!-- Journal -->
+    <section class="journal" id="journal">
+        <div class="journal-header">
+            <span class="section-eyebrow">Journal</span>
+            <h2 class="section-title">Stories & Style</h2>
+        </div>
+        <div class="journal-grid">
+            <article class="journal-featured" data-cursor="hover">
+                <div class="journal-image">
+                    <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=800&h=600&fit=crop" alt="Journal 1">
+                </div>
+                <div class="journal-content">
+                    <span class="journal-tag">Style Guide</span>
+                    <h3>The Art of Dressing for Your Body</h3>
+                    <p>Understanding proportion, silhouette, and the subtle details that transform an outfit from ordinary to extraordinary.</p>
+                    <span class="journal-date">June 12, 2026</span>
+                </div>
+            </article>
+            <article class="journal-item" data-cursor="hover">
+                <div class="journal-image">
+                    <img src="https://images.unsplash.com/photo-1445205170230-053b83016050?w=600&h=400&fit=crop" alt="Journal 2">
+                </div>
+                <div class="journal-content">
+                    <span class="journal-tag">Sustainability</span>
+                    <h3>Why We Choose Slow Fashion</h3>
+                    <span class="journal-date">June 8, 2026</span>
+                </div>
+            </article>
+            <article class="journal-item" data-cursor="hover">
+                <div class="journal-image">
+                    <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=600&h=400&fit=crop" alt="Journal 3">
+                </div>
+                <div class="journal-content">
+                    <span class="journal-tag">Behind the Scenes</span>
+                    <h3>A Day in Our Paris Atelier</h3>
+                    <span class="journal-date">May 28, 2026</span>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- Boutique / Footer -->
+    <footer class="site-footer" id="boutique">
+        <div class="footer-visual">
+            <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1400&h=800&fit=crop" alt="Boutique">
+            <div class="footer-visual-overlay">
+                <div class="boutique-info">
+                    <span class="boutique-label">Visit Us</span>
+                    <h3>Maison Élégance</h3>
+                    <p>24 Rue du Faubourg Saint-Honoré<br>75008 Paris, France</p>
+                    <p class="boutique-hours">Mon–Sat: 10AM – 7PM<br>Sunday: 12PM – 6PM</p>
+                    <a href="#" class="boutique-directions" data-cursor="hover">Get Directions</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-main">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <span class="brand-serif">Maison</span>
+                    <span class="brand-sans">ÉLÉGANCE</span>
+                    <p>Boutique storefront featuring collections, lookbooks, and online shopping experience.</p>
+                </div>
+                <div class="footer-links">
+                    <h5>Shop</h5>
+                    <a href="#" data-cursor="hover">New Arrivals</a>
+                    <a href="#" data-cursor="hover">Collections</a>
+                    <a href="#" data-cursor="hover">Accessories</a>
+                    <a href="#" data-cursor="hover">Sale</a>
+                </div>
+                <div class="footer-links">
+                    <h5>House</h5>
+                    <a href="#" data-cursor="hover">Our Story</a>
+                    <a href="#" data-cursor="hover">Sustainability</a>
+                    <a href="#" data-cursor="hover">Careers</a>
+                    <a href="#" data-cursor="hover">Press</a>
+                </div>
+                <div class="footer-links">
+                    <h5>Client Care</h5>
+                    <a href="#" data-cursor="hover">Contact Us</a>
+                    <a href="#" data-cursor="hover">Shipping & Returns</a>
+                    <a href="#" data-cursor="hover">Size Guide</a>
+                    <a href="#" data-cursor="hover">Gift Cards</a>
+                </div>
+                <div class="footer-newsletter">
+                    <h5>The List</h5>
+                    <p>Be the first to know about new collections and exclusive events.</p>
+                    <form class="newsletter-form" id="newsletterForm">
+                        <input type="email" placeholder="Your email address" required>
+                        <button type="submit" data-cursor="hover">Join</button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span> Maison Élégance. All rights reserved.</span>
+                <div class="footer-legal">
+                    <a href="#" data-cursor="hover">Privacy Policy</a>
+                    <a href="#" data-cursor="hover">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Shopping Bag Sidebar -->
+    <div class="bag-sidebar" id="bagSidebar">
+        <div class="bag-header">
+            <h3>Your Selection</h3>
+            <button class="bag-close" id="bagClose" data-cursor="hover">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <line x1="18" y1="6" x2="6" y2="18"/>
+                    <line x1="6" y1="6" x2="18" y2="18"/>
+                </svg>
+            </button>
+        </div>
+        <div class="bag-items" id="bagItems">
+            <div class="bag-empty">
+                <p>Your selection is empty</p>
+                <span>Discover our latest arrivals</span>
+            </div>
+        </div>
+        <div class="bag-footer" id="bagFooter" style="display: none;">
+            <div class="bag-subtotal">
+                <span>Subtotal</span>
+                <span id="bagSubtotal">$0</span>
+            </div>
+            <p class="bag-note">Shipping and taxes calculated at checkout</p>
+            <button class="bag-checkout" data-cursor="hover">Proceed to Checkout</button>
+            <button class="bag-continue" onclick="toggleBag()" data-cursor="hover">Continue Shopping</button>
+        </div>
+    </div>
+    <div class="bag-overlay" id="bagOverlay" onclick="toggleBag()"></div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast">
+        <span class="toast-message" id="toastMessage">Added to your selection</span>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
